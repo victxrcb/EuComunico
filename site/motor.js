@@ -297,8 +297,16 @@
   const textoFalado = (frase) =>
     frase.map((t) => t.fala.trim()).filter(Boolean).join(" ");
 
+  // Tudo o que a demonstração pode falar: usado para gerar os áudios (tools/gerar_voz.py).
+  const concordancias = [em, para, de, pertoDe, estouEm, vouPara, irPara].flatMap((fazer) =>
+    ["card.lugares.casa", "card.lugares.parque", "card.lugares.escola"].map(fazer));
+  const falas = [...new Set(
+    [...cartoes, ...Object.values(P), ...concordancias].map((palavra) => palavra.fala),
+  )];
+
   const motor = {
-    categorias, cartoes, escolher, aceitar, remover, apagarUltima, sugestoes, textoFalado,
+    categorias, cartoes, falas, escolher, aceitar, remover, apagarUltima, sugestoes,
+    textoFalado,
   };
   raiz.Motor = motor;
   if (typeof module !== "undefined") module.exports = motor;

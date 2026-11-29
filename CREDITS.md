@@ -53,3 +53,4 @@ com o aplicativo.
 | Origem | Pacote `@fontsource-variable/atkinson-hyperlegible-next` 5.2.6, subconjunto latino, sem alterações |
 | Pictogramas, logotipo e capturas | Os mesmos do aplicativo, gerados por `tools/gerar_site.py` |
 | Código QR | Gerado por `tools/gerar_site.py` com a biblioteca `qrcode` (BSD) |
+| Voz da demonstração | Gerada com [ElevenLabs](https://elevenlabs.io), voz de biblioteca "Carla", por `tools/gerar_voz.py` (`site/assets/voz/`). Uso sujeito aos termos da ElevenLabs |

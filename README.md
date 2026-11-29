@@ -74,6 +74,10 @@ Fica em `site/` e é publicado pelo GitHub Pages a cada mudança em `main`
 
 - `python tools/gerar_site.py` refaz pictogramas, capturas e código QR (usa `Pillow` e
   `qrcode`).
+- `python tools/gerar_voz.py --voz ID_DA_VOZ` gera os áudios que faltam em `site/assets/voz`
+  (opção `--refazer` para todos). A chave da ElevenLabs fica em
+  `%USERPROFILE%\.eucomunico-assinatura\elevenlabs.key`, nunca no repositório. A voz atual é
+  `oJebhZNaPllxk6W0LSBA`. Palavra nova ou refeita precisa ser ouvida antes de publicar.
 - Ao mudar regras de sugestão, atualize `site/motor.js` e confira:
 
   ```powershell

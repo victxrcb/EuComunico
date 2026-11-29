@@ -88,7 +88,10 @@
     cookies, estatísticas ou recursos de outros domínios. O APK fica nas versões (Releases) do
     GitHub, não no repositório.
 22. **Demonstração no navegador.** Copia as regras de sugestão em `site/motor.js`, conferidas
-    contra as do aplicativo por `tools/conferir_motor.js`. Usa somente vozes locais do navegador.
+    contra as do aplicativo por `tools/conferir_motor.js`.
+23. **Voz da demonstração.** ElevenLabs, gerada antes da publicação, um áudio por palavra. A
+    chave não vai para o site nem para o repositório, e frases de visitantes não são enviadas a
+    ninguém. A frase soa menos natural do que uma gravação inteira. O aplicativo não mudou.
 
 ## Plano
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Eu Comunico: aplicativo de comunicação alternativa para Android</title>
   <meta name="description" content="A criança escolhe cartões com desenho e palavra, monta a frase e o aparelho fala em português, sem internet. Experimente no navegador e baixe o APK.">
@@ -69,7 +69,7 @@
             </div>
           </div>
         </div>
-        <p class="demo-nota">Demonstração simplificada no navegador. No aplicativo há também fotos, ordenação das palavras e a área do responsável, e a voz é a do próprio aparelho.</p>
+        <p class="demo-nota">Demonstração simplificada no navegador. A voz daqui foi gerada com a ElevenLabs, uma palavra de cada vez. No aplicativo a voz é a do próprio aparelho, e há também fotos, ordenação das palavras e a área do responsável.</p>
       </div>
     </section>
 
@@ -235,11 +235,13 @@
       <a href="https://github.com/victxrcb/EuComunico">Código do projeto</a>
       <a href="https://github.com/victxrcb/EuComunico/blob/main/CREDITS.md">Créditos e licenças</a>
       <a href="https://github.com/victxrcb/EuComunico/issues">Relatar um problema</a>
+      <a href="https://elevenlabs.io">Voz da demonstração gerada com ElevenLabs</a>
       <a href="assets/fontes/OFL.txt">Licença da fonte Atkinson Hyperlegible Next</a>
     </p>
   </footer>
 
   <script src="motor.js"></script>
+  <script src="vozes.js"></script>
   <script src="pagina.js"></script>
 </body>
 </html>
