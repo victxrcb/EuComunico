@@ -58,7 +58,7 @@
       avisar("");
       const escolhida = vozLocal();
       if (!escolhida) {
-        avisar("Este navegador não tem uma voz em português instalada no aparelho. No aplicativo, a voz é a do tablet.");
+        avisar("Este navegador não tem uma voz em português instalada no aparelho. No aplicativo, a voz é a do aparelho.");
         return;
       }
       const fala = new SpeechSynthesisUtterance(texto);
@@ -74,7 +74,7 @@
         terminou();
         // Parar de propósito também chega aqui; só as falhas de verdade são avisadas.
         if (!["canceled", "interrupted"].includes(evento.error)) {
-          avisar("O navegador não conseguiu falar a frase. No aplicativo, a voz é a do tablet.");
+          avisar("O navegador não conseguiu falar a frase. No aplicativo, a voz é a do aparelho.");
         }
       };
       falando = true;

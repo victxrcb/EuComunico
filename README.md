@@ -10,6 +10,9 @@ internet.
 Aparelho de referência: Samsung Galaxy Tab S10 FE+ (13,1", 2880 × 1800), Android 15 ou
 superior.
 
+O APK instala em celulares e tablets com Android 15 ou superior; em celulares ainda não foi
+testado.
+
 **Site com demonstração e download:** <https://victxrcb.github.io/EuComunico/>
 
 ## Requisitos para compilar
@@ -79,7 +82,7 @@ Fica em `site/` e é publicado pelo GitHub Pages a cada mudança em `main`
   node tools/conferir_motor.js
   ```
 
-## Instalar no tablet
+## Instalar no aparelho
 
 Usuários baixam o APK pelo site. Para instalar uma compilação local de desenvolvimento:
 
