@@ -188,7 +188,7 @@ Edite `tools/gerar_recursos.py` e execute `python tools/gerar_recursos.py`. Veja
 - A densidade de tela do aparelho de referência (1440 × 900 dp) muda com o "Zoom da tela" do
   Android.
 - Os testes automatizados rodam sobre a versão `debug`; a `release` (com R8) precisa ser
-  conferida no aparelho a cada publicação.
+  conferida no aparelho a cada publicação. A **0.1.0 foi publicada sem esse teste**.
 - `targetSdk` é 36, embora exista versão mais nova (aviso do lint).
 
 **Produto**
