@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Eu Comunico: aplicativo de comunicação alternativa para tablets Android</title>
+  <meta name="description" content="A criança escolhe cartões com desenho e palavra, monta a frase e o tablet fala em português, sem internet. Experimente no navegador e baixe o APK.">
+  <meta name="theme-color" content="#1A3C8F">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fontes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="#conteudo">
+      <img src="assets/logo.svg" alt="" width="44" height="44">
+      <span>Eu Comunico</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#experimentar">Experimentar</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao botao-baixar botao-pequeno" href="#instalar">Baixar o app</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" aria-labelledby="titulo">
+      <div class="abertura-texto">
+        <h1 id="titulo">A criança escolhe os cartões. O tablet fala.</h1>
+        <p>Eu Comunico é um aplicativo de comunicação alternativa para apoiar crianças não verbais. Funciona sem internet, sem anúncios e sem enviar frases ou fotos para fora do aparelho.</p>
+        <div class="acoes">
+          <a class="botao botao-baixar" href="https://github.com/victxrcb/EuComunico/releases/latest/download/EuComunico.apk">Baixar para Android</a>
+          <a class="botao botao-contorno" href="#instalar">Ver como instalar</a>
+        </div>
+        <p class="requisito">Versão 0.1.0, 2,9 MB. Precisa de Android 15 ou superior.</p>
+      </div>
+
+      <div class="demo" id="experimentar">
+        <h2 class="demo-titulo">Experimente aqui. Toque em “Pessoas”, “Eu” e depois escolha uma ação.</h2>
+        <noscript><p class="aviso">A demonstração precisa de JavaScript. O download e as instruções funcionam sem ele.</p></noscript>
+        <div class="aparelho" id="aparelho" hidden>
+          <div class="frase" role="group" aria-labelledby="frase-titulo">
+            <h3 id="frase-titulo">Minha frase</h3>
+            <ul class="palavras" id="palavras"></ul>
+            <p class="vazio" id="vazio">Toque nos cartões para montar sua frase.</p>
+            <p class="leitura" id="leitura" aria-live="polite"></p>
+            <div class="comandos">
+              <button type="button" class="falar" id="falar" disabled>Falar</button>
+              <button type="button" class="apagar" id="apagar" disabled>Apagar</button>
+              <button type="button" class="limpar" id="limpar" disabled>Limpar tudo</button>
+            </div>
+            <p class="aviso" id="aviso-voz" role="status" hidden></p>
+          </div>
+          <div class="quadro">
+            <div class="quadro-topo">
+              <button type="button" class="voltar" id="voltar" hidden>Voltar às categorias</button>
+              <h3 id="quadro-titulo" tabindex="-1">Categorias</h3>
+            </div>
+            <div class="cartoes" id="cartoes"></div>
+            <div class="sugestoes" role="group" aria-labelledby="sugestoes-titulo">
+              <h4 id="sugestoes-titulo">Sugestões</h4>
+              <div class="sugestoes-lista" id="sugestoes"></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-nota">Demonstração simplificada no navegador. No aplicativo há também fotos, ordenação das palavras e a área do responsável, e a voz é a do próprio tablet.</p>
+      </div>
+    </section>
+
+    <div class="faixa" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <section class="secao como" aria-labelledby="como-titulo">
+      <div class="secao-intro">
+        <h2 id="como-titulo">Quem decide a frase é a criança</h2>
+        <p>As sugestões ajudam a completar o que foi escolhido. Elas aparecem em amarelo, com contorno tracejado, e nunca apagam, trocam ou reordenam uma escolha.</p>
+      </div>
+      <div class="abas" data-abas>
+        <div role="tablist" aria-label="Telas do aplicativo">
+          <button type="button" role="tab" id="aba-sugestoes" aria-controls="tela-sugestoes" aria-selected="true">Completar a frase</button>
+          <button type="button" role="tab" id="aba-frase" aria-controls="tela-frase" aria-selected="false" tabindex="-1">Frase montada</button>
+          <button type="button" role="tab" id="aba-editor" aria-controls="tela-editor" aria-selected="false" tabindex="-1">Editar um cartão</button>
+          <button type="button" role="tab" id="aba-fonte" aria-controls="tela-fonte" aria-selected="false" tabindex="-1">Letra grande</button>
+        </div>
+        <figure role="tabpanel" id="tela-sugestoes" aria-labelledby="aba-sugestoes">
+          <img src="assets/telas/sugestoes.webp" alt="Tela do aplicativo: a frase Eu, Água à esquerda e, embaixo dos cartões, as sugestões Quero, Preciso de, Por favor e E." width="1600" height="1000" loading="lazy">
+          <figcaption>Entre “Eu” e “Água”, o aplicativo oferece “Quero” ou “Preciso de”. Nada entra sem o toque.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="tela-frase" aria-labelledby="aba-frase" hidden>
+          <img src="assets/telas/frase.webp" alt="Tela do aplicativo com uma frase completa no painel Minha Frase e os cartões de pessoas ao lado." width="1600" height="1000" loading="lazy">
+          <figcaption>Cada palavra tem os botões “Ouvir” e “Remover”. O botão “Falar” lê a frase inteira.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="tela-editor" aria-labelledby="aba-editor" hidden>
+          <img src="assets/telas/editor.webp" alt="Tela de edição de um cartão, com campos para a palavra e o texto falado e botão para adicionar foto." width="1600" height="1000" loading="lazy">
+          <figcaption>O responsável muda a palavra, o que será falado e pode usar uma foto da família.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="tela-fonte" aria-labelledby="aba-fonte" hidden>
+          <img src="assets/telas/fonte-grande.webp" alt="Tela do aplicativo com a letra do sistema no dobro do tamanho." width="1600" height="1000" loading="lazy">
+          <figcaption>A tela se reorganiza quando a letra do Android está ampliada.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="secao instalar" id="instalar" aria-labelledby="instalar-titulo">
+      <div class="secao-intro">
+        <h2 id="instalar-titulo">Instalar no tablet</h2>
+        <p>O aplicativo é baixado direto desta página, fora da Play Store. Marque cada passo conforme concluir.</p>
+      </div>
+
+      <div class="download">
+        <div>
+          <a class="botao botao-baixar" href="https://github.com/victxrcb/EuComunico/releases/latest/download/EuComunico.apk">Baixar EuComunico.apk</a>
+          <p>Versão 0.1.0, 2,9 MB, Android 15 ou superior. Testado em tablet Samsung Galaxy Tab S10 FE+. Em celulares ainda não foi testado.</p>
+        </div>
+        <figure class="qr">
+          <img src="assets/qr.svg" alt="Código QR com o endereço desta seção do site." width="128" height="128" loading="lazy">
+          <figcaption>Está no computador? Aponte a câmera do tablet.</figcaption>
+        </figure>
+      </div>
+
+      <div class="abas" data-abas>
+        <div role="tablist" aria-label="Forma de instalação">
+          <button type="button" role="tab" id="aba-direto" aria-controls="passos-direto" aria-selected="true">No próprio tablet</button>
+          <button type="button" role="tab" id="aba-cabo" aria-controls="passos-cabo" aria-selected="false" tabindex="-1">Pelo computador, com cabo</button>
+        </div>
+        <div role="tabpanel" id="passos-direto" aria-labelledby="aba-direto">
+          <ol class="passos" data-passos="direto">
+            <li><label><input type="checkbox"> <span><strong>Baixe o arquivo no tablet.</strong> Abra esta página no tablet e toque em “Baixar EuComunico.apk”.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Em tablets Samsung, pause o Bloqueador automático.</strong> Fica em Configurações, Segurança e privacidade, Bloqueador automático.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Abra o arquivo.</strong> Pelo app Meus Arquivos, em Downloads. Quando o Android pedir, permita instalar apps dessa origem e toque em “Instalar”. O Play Protect pode avisar que não conhece o desenvolvedor: continue somente se baixou o arquivo desta página.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Volte a proteger o tablet.</strong> Religue o Bloqueador automático e retire a permissão de instalar apps daquela origem.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Prepare a voz.</strong> No app, entre em Área do responsável, Voz, “Instalar dados de voz” e baixe Português (Brasil). Toque em “Testar voz”, ligue o modo avião e teste de novo.</span></label></li>
+          </ol>
+          <p class="progresso" data-progresso="direto" aria-live="polite"></p>
+        </div>
+        <div role="tabpanel" id="passos-cabo" aria-labelledby="aba-cabo" hidden>
+          <ol class="passos" data-passos="cabo">
+            <li><label><input type="checkbox"> <span><strong>Ative a depuração USB.</strong> Em Configurações, Sobre o tablet, Informações de software, toque 7 vezes em “Número de compilação”. Depois ligue “Depuração USB” em Opções do desenvolvedor. Em tablets Samsung, pause o Bloqueador automático.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Conecte o cabo</strong> e aceite “Permitir depuração USB?” no tablet.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Instale pelo computador</strong>, com o Android Platform Tools, na pasta do download: <code>adb install -r EuComunico.apk</code></span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Desligue a depuração USB</strong> e religue o Bloqueador automático.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Prepare a voz.</strong> No app, entre em Área do responsável, Voz, “Instalar dados de voz” e baixe Português (Brasil).</span></label></li>
+          </ol>
+          <p class="progresso" data-progresso="cabo" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <details class="verificar">
+        <summary>Conferir se o arquivo é o original</summary>
+        <p>SHA-256 do arquivo da versão 0.1.0:</p>
+        <p class="codigo"><code id="sha-arquivo">f63d7c549361f172ee9d62feac5002cd74251888a835ef00d8f8f524ba7e3c86</code> <button type="button" data-copiar="sha-arquivo" hidden>Copiar</button></p>
+        <p>SHA-256 do certificado de assinatura, igual em todas as versões:</p>
+        <p class="codigo"><code id="sha-certificado">c40de0b07993562aa930638bf3023639483a44b73c091c2584180045d22631f8</code> <button type="button" data-copiar="sha-certificado" hidden>Copiar</button></p>
+        <p>No Windows: <code>Get-FileHash EuComunico.apk</code>. No Linux: <code>sha256sum EuComunico.apk</code>. No macOS: <code>shasum -a 256 EuComunico.apk</code>.</p>
+      </details>
+    </section>
+
+    <section class="secao privacidade" id="privacidade" aria-labelledby="privacidade-titulo">
+      <div class="secao-intro">
+        <h2 id="privacidade-titulo">O que é da criança fica no tablet</h2>
+      </div>
+      <div class="colunas">
+        <div>
+          <h3>Guardado somente no aparelho</h3>
+          <ul>
+            <li>A frase que está sendo montada.</li>
+            <li>Os cartões, categorias e fotos que o responsável criar.</li>
+            <li>As preferências e a senha da área do responsável.</li>
+          </ul>
+          <p>A área do responsável permite apagar todos esses dados.</p>
+        </div>
+        <div>
+          <h3>O aplicativo não faz</h3>
+          <ul>
+            <li>Não pede permissão de internet.</li>
+            <li>Não tem conta, anúncios, rastreamento ou estatísticas de uso.</li>
+            <li>Não copia os dados para a nuvem.</li>
+            <li>Usa somente vozes instaladas que funcionam sem rede.</li>
+          </ul>
+          <p>O mecanismo de voz é um aplicativo separado do Android, com permissões próprias.</p>
+        </div>
+      </div>
+      <p class="sobre-site">Este site também não usa cookies nem estatísticas. Ele é hospedado no GitHub, que registra os acessos conforme a política dele.</p>
+    </section>
+
+    <section class="secao" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="secao-intro">
+        <h2 id="duvidas-titulo">Dúvidas</h2>
+      </div>
+      <div class="perguntas">
+        <details>
+          <summary>O aplicativo substitui o acompanhamento profissional?</summary>
+          <p>Não. É uma ferramenta complementar: não faz diagnóstico nem tratamento. Esta é uma versão inicial, e os desenhos e as sugestões ainda não foram avaliados por um profissional de comunicação alternativa.</p>
+        </details>
+        <details>
+          <summary>Precisa de internet?</summary>
+          <p>Só para baixar o aplicativo e, uma vez, os dados da voz em português. Depois funciona em modo avião.</p>
+        </details>
+        <details>
+          <summary>Funciona em iPad ou celular?</summary>
+          <p>Não há versão para iPad ou iPhone. Em celulares com Android 15 ou superior a instalação é possível, mas ainda não foi testada.</p>
+        </details>
+        <details>
+          <summary>Como atualizar sem perder fotos e cartões?</summary>
+          <p>Baixe a versão nova e instale por cima, sem desinstalar. Desinstalar apaga as fotos e personalizações, e não há cópia de segurança.</p>
+        </details>
+        <details>
+          <summary>O Android recusou a instalação por cima. O que fazer?</summary>
+          <p>Isso acontece quando há uma versão de teste instalada, assinada de outra forma. Será preciso desinstalá-la antes, o que apaga as fotos e personalizações dela.</p>
+        </details>
+        <details>
+          <summary>Esqueci a senha da área do responsável.</summary>
+          <p>Não há recuperação dentro do app. Limpe os dados do aplicativo nas Configurações do Android, o que apaga as personalizações.</p>
+        </details>
+        <details>
+          <summary>A criança pode sair do aplicativo sem querer?</summary>
+          <p>Sim. Use o recurso “Fixar app” do Android para mantê-lo na tela.</p>
+        </details>
+        <details>
+          <summary>O leitor de tela funciona?</summary>
+          <p>Os botões têm descrição para o TalkBack, mas o uso com o leitor de tela ainda não foi validado em um tablet.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Eu Comunico é uma ferramenta complementar e não substitui o acompanhamento profissional.</p>
+    <p>
+      <a href="https://github.com/victxrcb/EuComunico">Código do projeto</a>
+      <a href="https://github.com/victxrcb/EuComunico/blob/main/CREDITS.md">Créditos e licenças</a>
+      <a href="https://github.com/victxrcb/EuComunico/issues">Relatar um problema</a>
+      <a href="assets/fontes/OFL.txt">Licença da fonte Atkinson Hyperlegible Next</a>
+    </p>
+  </footer>
+
+  <script src="motor.js"></script>
+  <script src="pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gerar_recursos.py. Desenho original do projeto. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+  <path
+      android:pathData="M10,50 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 z"
+      android:strokeColor="#2F6FD6"
+      android:strokeWidth="8"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M38,50 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 z"
+      android:strokeColor="#EF8A2B"
+      android:strokeWidth="8"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+</vector>

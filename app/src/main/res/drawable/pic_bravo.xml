@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gerar_recursos.py. Desenho original do projeto. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+  <path
+      android:pathData="M8,50 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0 z"
+      android:fillColor="#F28B7D"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="3.5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M30,42 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 z"
+      android:fillColor="#1F2A44" />
+  <path
+      android:pathData="M60,42 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 z"
+      android:fillColor="#1F2A44" />
+  <path
+      android:pathData="M24,28 l22,10"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="4"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M76,28 l-22,10"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="4"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M32,75 q18,-14 36,0"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+</vector>

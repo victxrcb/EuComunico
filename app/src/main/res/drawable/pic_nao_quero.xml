@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gerar_recursos.py. Desenho original do projeto. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+  <path
+      android:pathData="M50,5 L56.61,20.9 L73.78,22.27 L60.7,33.48 L64.69,50.23 L50,41.25 L35.31,50.23 L39.3,33.48 L26.22,22.27 L43.39,20.9 z"
+      android:fillColor="#F7C531"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="3"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M10,56 q10,-4 18,8 l16,8 q8,8 -2,10 l-18,-4 l-4,16 l-14,-6 z"
+      android:fillColor="#F2C49B"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="3"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M90,56 q-10,-4 -18,8 l-16,8 q-8,8 2,10 l18,-4 l4,16 l14,-6 z"
+      android:fillColor="#F2C49B"
+      android:strokeColor="#1F2A44"
+      android:strokeWidth="3"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M16,12 L84,84"
+      android:strokeColor="#FFFFFF"
+      android:strokeWidth="14"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M16,12 L84,84"
+      android:strokeColor="#D64541"
+      android:strokeWidth="8"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+  <path
+      android:pathData="M4,48 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0 z"
+      android:strokeColor="#D64541"
+      android:strokeWidth="5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round" />
+</vector>
