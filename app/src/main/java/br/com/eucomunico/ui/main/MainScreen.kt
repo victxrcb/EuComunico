@@ -48,7 +48,8 @@ fun MainScreen(
         closeCategory = viewModel::closeCategory,
         select = { card ->
             viewModel.select(card)
-            sound()
+            // O bipe disputaria com a fala do cartão.
+            if (!state.settings.cardsOnlyMode) sound()
         },
         showPage = viewModel::showPage,
         goHome = onHome,
@@ -65,8 +66,12 @@ fun MainScreen(
                     Modifier
                         .weight(1f)
                         .fillMaxWidth(),
+                    cardsOnly = state.settings.cardsOnlyMode,
                 )
-                if (state.settings.suggestionBarEnabled) {
+                if (state.settings.cardsOnlyMode) {
+                    // Sem o painel da frase, o aviso de voz indisponível aparece aqui.
+                    SpeechProblemBanner(state.speech, onGuardianArea)
+                } else if (state.settings.suggestionBarEnabled) {
                     SuggestionBar(
                         state.suggestions,
                         compact = compact,
@@ -88,7 +93,10 @@ fun MainScreen(
     ) {
         // Frase à esquerda (40%) e categorias à direita (60%), também com o tablet em pé.
         // Só janelas estreitas, como um celular em pé, empilham os painéis.
-        if (maxWidth >= 560.dp) {
+        // Enquanto carrega não se sabe o modo: evita mostrar a frase e escondê-la em seguida.
+        if (state.board.loading || state.settings.cardsOnlyMode) {
+            board(Modifier.fillMaxSize())
+        } else if (maxWidth >= 560.dp) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 PhrasePanel(
                     state.tokens, state.speech, phraseActions,

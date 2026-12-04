@@ -84,6 +84,7 @@ fun BoardPanel(
     cardSize: CardSize,
     actions: BoardActions,
     modifier: Modifier = Modifier,
+    cardsOnly: Boolean = false,
 ) {
     val open = board.openCategory
     Column(
@@ -166,8 +167,8 @@ fun BoardPanel(
                                 imageSize = minOf(size.image, imageLimit),
                                 background = Color.White,
                                 border = border,
-                                actionLabel = "adicionar à frase",
-                                feedback = "Adicionada",
+                                actionLabel = if (cardsOnly) "ouvir" else "adicionar à frase",
+                                feedback = if (cardsOnly) "Tocado" else "Adicionada",
                                 onClick = { actions.select(card) },
                                 modifier = Modifier.testTag("card-${card.id}"),
                             )

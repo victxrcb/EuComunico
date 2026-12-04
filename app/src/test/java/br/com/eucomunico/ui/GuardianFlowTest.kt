@@ -75,6 +75,40 @@ class GuardianFlowTest {
     }
 
     @Test
+    fun `nivel abaixo do intermediario deixa so os cartoes e cada toque fala`() {
+        rule.enterGuardianArea()
+        rule.scrollAndTap("section-PROFILE")
+        rule.waitForTag("profile-mode")
+        rule.onNodeWithText("Fala: Básico").performScrollTo().performClick()
+        rule.eventually("nível gravado") { testApp.settings.settings.value.cardsOnlyMode }
+        rule.onNodeWithText("Voltar").performScrollTo().performClick()
+        rule.waitForTag("section-PROFILE")
+        rule.onNodeWithText("Voltar").performScrollTo().performClick()
+        rule.startCommunicating()
+
+        rule.onNodeWithTag("phrase-panel").assertDoesNotExist()
+        rule.openCategory("pessoas")
+        rule.tap("card-card.pessoas.mamae")
+
+        assertEquals(listOf(card("card.pessoas.mamae")!!.spokenText), testApp.speech.spoken)
+        assertTrue(rule.tokens().isEmpty())
+    }
+
+    @Test
+    fun `interruptor troca o painel e mudar o nivel volta a sugestao`() {
+        rule.enterGuardianArea()
+        rule.scrollAndTap("section-PROFILE")
+        rule.scrollAndTap("switch-simple-panel")
+        rule.eventually("escolha gravada") { testApp.settings.settings.value.cardsOnlyMode }
+
+        rule.onNodeWithText("Leitura: Avançado").performScrollTo().performClick()
+        rule.eventually("sugestão de volta") {
+            testApp.settings.settings.value.simplePanelChoice == null
+        }
+        assertTrue(!testApp.settings.settings.value.cardsOnlyMode)
+    }
+
+    @Test
     fun `inclui e remove fotografia`() {
         openEditorOfMamae()
 

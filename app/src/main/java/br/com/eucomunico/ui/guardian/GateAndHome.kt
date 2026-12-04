@@ -148,6 +148,7 @@ fun GateScreen(pinHash: String?, onUnlocked: () -> Unit, onBack: () -> Unit) {
 
 enum class GuardianSection(val title: String, val description: String, val icon: Int) {
     CONTENT("Categorias e cartões", "Organize palavras, imagens e categorias", R.drawable.ic_editar),
+    PROFILE("Perfil da criança", "Idade, leitura e fala", R.drawable.ic_responsavel),
     APPEARANCE("Aparência e sugestões", "Tamanho, quantidade e comportamento", R.drawable.ic_sugestao),
     VOICE("Voz", "Idioma, velocidade e teste de fala", R.drawable.ic_falar),
     SECURITY("PIN de acesso", "Proteja as configurações do responsável", R.drawable.ic_responsavel),

@@ -123,7 +123,14 @@ class MainViewModel(
         savedState[KEY_PAGE] = page
     }
 
-    fun select(card: CommunicationCard) = phrase.add(card)
+    /** Fala o cartão no modo somente cartões; nos demais, acrescenta à frase. */
+    fun select(card: CommunicationCard) {
+        if (state.value.settings.cardsOnlyMode) {
+            speechService.speak(card.spokenText, SpeakingTarget.WORD)
+        } else {
+            phrase.add(card)
+        }
+    }
 
     fun remove(tokenId: Long) = phrase.remove(tokenId)
 

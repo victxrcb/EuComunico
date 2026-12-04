@@ -31,9 +31,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.eucomunico.BuildConfig
 import br.com.eucomunico.R
+import br.com.eucomunico.domain.model.AgeRange
 import br.com.eucomunico.domain.model.AppSettings
 import br.com.eucomunico.domain.model.CardSize
 import br.com.eucomunico.domain.model.GridDensity
+import br.com.eucomunico.domain.model.SkillLevel
 import br.com.eucomunico.domain.security.PinHasher
 import br.com.eucomunico.speech.SpeechProblem
 import br.com.eucomunico.speech.SpeechStatus
@@ -56,6 +58,65 @@ private fun StatusMessage(message: String?) {
             .testTag("status-message")
             .semantics { liveRegion = LiveRegionMode.Polite },
     )
+}
+
+@Composable
+fun ProfileScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    GuardianScaffold("Perfil da criança", onBack) {
+        val current = settings ?: return@GuardianScaffold
+        SectionCard("Como a tela vai ficar") {
+            Text(
+                if (current.cardsOnlyMode) {
+                    "Somente cartões: cada toque fala a palavra, sem montar frase."
+                } else {
+                    "Montagem de frase: os cartões escolhidos formam uma frase."
+                },
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.testTag("profile-mode"),
+            )
+            LabeledSwitch(
+                title = "Painel simples",
+                supporting = "Sugestão pelos níveis: " +
+                    (if (current.simplePanelSuggested) "ligado" else "desligado") +
+                    ". Você pode escolher; ao mudar um nível, a sugestão volta a valer.",
+                checked = current.cardsOnlyMode,
+                onChange = { value -> viewModel.update { it.copy(simplePanelChoice = value) } },
+                modifier = Modifier.testTag("switch-simple-panel"),
+            )
+            Text(
+                "O painel simples é sugerido quando a leitura ou a fala está abaixo de " +
+                    "Intermediário e a outra não é Avançada. A idade fica registrada, mas não " +
+                    "muda a tela.",
+            )
+        }
+        SectionCard("Idade") {
+            RadioGroup(AgeRange.entries.toList(), current.ageRange, { it.displayName }) { age ->
+                viewModel.update { it.copy(ageRange = age) }
+            }
+        }
+        SectionCard("Nível de leitura") {
+            RadioGroup(
+                SkillLevel.entries.toList(), current.readingLevel,
+                { "Leitura: ${it.displayName}" },
+            ) { level ->
+                // Tocar no nível já marcado não desfaz a escolha manual.
+                if (level != current.readingLevel) {
+                    viewModel.update { it.copy(readingLevel = level, simplePanelChoice = null) }
+                }
+            }
+        }
+        SectionCard("Nível de fala") {
+            RadioGroup(
+                SkillLevel.entries.toList(), current.speechLevel,
+                { "Fala: ${it.displayName}" },
+            ) { level ->
+                if (level != current.speechLevel) {
+                    viewModel.update { it.copy(speechLevel = level, simplePanelChoice = null) }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -320,6 +381,7 @@ fun PrivacyScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
                     "• Fotografias que você escolher (copiadas, sem dados de localização).\n" +
                     "• A frase que está sendo montada.\n" +
                     "• Preferências de tela e voz.\n" +
+                    "• Faixa etária e níveis de leitura e fala, se você informar.\n" +
                     "• O PIN, guardado de forma codificada.",
             )
             Text(

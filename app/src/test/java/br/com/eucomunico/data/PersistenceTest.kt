@@ -11,7 +11,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import br.com.eucomunico.data.local.AppDatabase
 import br.com.eucomunico.domain.PersonalDataManager
+import br.com.eucomunico.domain.model.AgeRange
 import br.com.eucomunico.domain.model.AppSettings
+import br.com.eucomunico.domain.model.SkillLevel
 import br.com.eucomunico.domain.model.CardSize
 import br.com.eucomunico.domain.model.GridDensity
 import br.com.eucomunico.domain.model.SemanticType
@@ -49,6 +51,11 @@ class SettingsPersistenceTest {
     fun `configuracoes sao persistidas`() = runBlocking {
         val file = File(context.filesDir, "teste.preferences_pb")
         val changed = AppSettings(
+            ageRange = AgeRange.FROM_4_TO_6,
+            readingLevel = SkillLevel.INITIAL,
+            speechLevel = SkillLevel.ADVANCED,
+            simplePanelChoice = true,
+            welcomeSeen = true,
             cardSize = CardSize.LARGE,
             gridDensity = GridDensity.FEW,
             speechRate = 1.2f,

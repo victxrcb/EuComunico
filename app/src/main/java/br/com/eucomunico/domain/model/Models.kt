@@ -90,6 +90,23 @@ enum class GridDensity(val displayName: String, val cardsPerPage: Int) {
     MANY("Muitas (16)", 16),
 }
 
+/** Faixa etária informada pelo responsável. É só um registro: não muda a tela. */
+enum class AgeRange(val displayName: String) {
+    NOT_INFORMED("Não informada"),
+    UP_TO_3("Até 3 anos"),
+    FROM_4_TO_6("4 a 6 anos"),
+    FROM_7_TO_9("7 a 9 anos"),
+    FROM_10("10 anos ou mais"),
+}
+
+/** Nível de leitura ou de fala, do menor para o maior (a ordem é usada na comparação). */
+enum class SkillLevel(val displayName: String) {
+    INITIAL("Inicial"),
+    BASIC("Básico"),
+    INTERMEDIATE("Intermediário"),
+    ADVANCED("Avançado"),
+}
+
 data class AppSettings(
     val cardSize: CardSize = CardSize.MEDIUM,
     val gridDensity: GridDensity = GridDensity.MEDIUM,
@@ -101,7 +118,25 @@ data class AppSettings(
     val guardianPinHash: String? = null,
     val selectionSoundEnabled: Boolean = false,
     val clearPhraseOnStart: Boolean = false,
+    val ageRange: AgeRange = AgeRange.NOT_INFORMED,
+    val readingLevel: SkillLevel = SkillLevel.INTERMEDIATE,
+    val speechLevel: SkillLevel = SkillLevel.INTERMEDIATE,
+    /** Escolha manual do responsável; nula segue a sugestão dos níveis. */
+    val simplePanelChoice: Boolean? = null,
+    /** A apresentação do primeiro acesso já foi fechada. */
+    val welcomeSeen: Boolean = false,
 ) {
+    /**
+     * Sugere o painel simples quando um nível está abaixo de Intermediário e o outro não é
+     * Avançado.
+     */
+    val simplePanelSuggested: Boolean
+        get() = minOf(readingLevel, speechLevel) < SkillLevel.INTERMEDIATE &&
+            maxOf(readingLevel, speechLevel) < SkillLevel.ADVANCED
+
+    /** Sem montagem de frase: cada toque em um cartão fala a palavra. */
+    val cardsOnlyMode: Boolean get() = simplePanelChoice ?: simplePanelSuggested
+
     companion object {
         const val DEFAULT_SPEECH_RATE = 0.9f
         const val MIN_SPEECH_RATE = 0.5f

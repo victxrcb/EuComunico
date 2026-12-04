@@ -172,6 +172,14 @@ Regras automáticas ficam em `sentencerules/SentenceRule.kt`; as da barra, em
 `sentencerules/CompletionEngine.kt` e `Vocabulary.kt`. Cubra mudanças em
 `SentenceRuleEngineTest` e `CompletionEngineTest`.
 
+### Perfil da criança
+
+Em "Perfil da criança", na área do responsável, informam-se faixa etária, nível de leitura e
+nível de fala. O painel simples (somente cartões, cada toque fala a palavra, sem frase nem
+sugestões) é sugerido quando um dos níveis está abaixo de Intermediário e o outro não é
+Avançado. O interruptor "Painel simples" permite escolher manualmente; mudar um nível volta à
+sugestão. A frase já montada é preservada. A faixa etária é apenas um registro.
+
 ### Pictogramas
 
 Edite `tools/gerar_recursos.py` e execute `python tools/gerar_recursos.py`. Veja

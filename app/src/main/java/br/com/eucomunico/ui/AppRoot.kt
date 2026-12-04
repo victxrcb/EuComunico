@@ -39,12 +39,14 @@ import br.com.eucomunico.ui.guardian.GateScreen
 import br.com.eucomunico.ui.guardian.GuardianHomeScreen
 import br.com.eucomunico.ui.guardian.GuardianSection
 import br.com.eucomunico.ui.guardian.PrivacyScreen
+import br.com.eucomunico.ui.guardian.ProfileScreen
 import br.com.eucomunico.ui.guardian.SecurityScreen
 import br.com.eucomunico.ui.guardian.SettingsViewModel
 import br.com.eucomunico.ui.guardian.VoiceScreen
 import br.com.eucomunico.ui.main.MainScreen
 import br.com.eucomunico.ui.main.MainViewModel
 import br.com.eucomunico.ui.start.StartScreen
+import br.com.eucomunico.ui.start.WelcomeDialog
 
 object Routes {
     const val START = "start"
@@ -118,6 +120,12 @@ fun AppRoot(container: AppContainer) {
                         onStart = dropUnlessResumed { navigation.navigate(Routes.MAIN) },
                         onGuardianArea = dropUnlessResumed { navigation.navigate(Routes.GATE) },
                     )
+                    val viewModel = appViewModel<SettingsViewModel>(container)
+                    val settings by viewModel.settings.collectAsStateWithLifecycle()
+                    // Nulo enquanto carrega: a apresentação não pisca para quem já a viu.
+                    if (settings?.welcomeSeen == false) {
+                        WelcomeDialog { viewModel.update { it.copy(welcomeSeen = true) } }
+                    }
                 }
                 composable(Routes.MAIN) {
                     MainScreen(
@@ -185,6 +193,8 @@ fun AppRoot(container: AppContainer) {
                 guarded("guardian/section/{section}", container, navigation) { arguments ->
                     val onBack = dropUnlessResumed { navigation.back() }
                     when (arguments["section"]) {
+                        GuardianSection.PROFILE.name ->
+                            ProfileScreen(appViewModel(container), onBack)
                         GuardianSection.APPEARANCE.name ->
                             AppearanceScreen(appViewModel(container), onBack)
                         GuardianSection.VOICE.name -> VoiceScreen(appViewModel(container), onBack)

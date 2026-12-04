@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import br.com.eucomunico.MainActivity
+import br.com.eucomunico.domain.model.AppSettings
 import br.com.eucomunico.data.SeedContent
 import br.com.eucomunico.domain.model.GridDensity
 import br.com.eucomunico.speech.SpeechProblem
@@ -35,6 +36,18 @@ class CommunicationFlowTest {
 
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun `apresentacao aparece no primeiro acesso e nao volta depois de fechada`() {
+        rule.onNodeWithTag("welcome-dialog").assertDoesNotExist()
+        testApp.settings.settings.value = AppSettings()
+        rule.waitForTag("welcome-dialog")
+
+        rule.tap("welcome-close")
+
+        rule.eventually("apresentação fechada") { testApp.settings.settings.value.welcomeSeen }
+        rule.onNodeWithTag("welcome-dialog").assertDoesNotExist()
+    }
 
     @Test
     fun `da abertura ate a frase falada`() {

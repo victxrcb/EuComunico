@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +33,38 @@ import androidx.compose.ui.unit.dp
 import br.com.eucomunico.R
 import br.com.eucomunico.ui.components.BigButton
 import br.com.eucomunico.ui.theme.AppColors
+
+/** Apresentação mostrada no primeiro acesso. Só fecha pelo botão. */
+@Composable
+fun WelcomeDialog(onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = {},
+        title = { Text("Boas-vindas ao Eu Comunico!") },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    "Aqui a criança escolhe cartões com desenho e palavra, e o aplicativo " +
+                        "fala em português, sem precisar de internet.",
+                )
+                Text(
+                    "Em “Área do responsável” você ajusta os cartões, a voz e o perfil da " +
+                        "criança.",
+                )
+                Text(
+                    "É uma ferramenta complementar de comunicação. Não substitui o " +
+                        "acompanhamento profissional.",
+                )
+            }
+        },
+        confirmButton = {
+            BigButton("Entendi", onClose, modifier = Modifier.testTag("welcome-close"))
+        },
+        modifier = Modifier.testTag("welcome-dialog"),
+    )
+}
 
 @Composable
 fun StartScreen(onStart: () -> Unit, onGuardianArea: () -> Unit) {
@@ -89,14 +122,6 @@ fun StartScreen(onStart: () -> Unit, onGuardianArea: () -> Unit) {
                 ),
                 border = BorderStroke(1.dp, AppColors.Divider),
                 modifier = Modifier.testTag("guardian-button"),
-            )
-            Spacer(Modifier.height(20.dp))
-            Text(
-                "Ferramenta complementar de comunicação. " +
-                    "Não substitui o acompanhamento profissional.",
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.widthIn(max = 640.dp),
             )
         }
     }

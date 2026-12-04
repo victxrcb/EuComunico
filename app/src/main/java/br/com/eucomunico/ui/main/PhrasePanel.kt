@@ -519,7 +519,7 @@ private fun Modifier.dashedBorder(color: Color): Modifier = drawWithContent {
 }
 
 @Composable
-private fun SpeechProblemBanner(speech: SpeechState, openGuardianArea: () -> Unit) {
+internal fun SpeechProblemBanner(speech: SpeechState, openGuardianArea: () -> Unit) {
     val message = when {
         speech.problem == SpeechProblem.PLAYBACK_FAILED ->
             "Não consegui falar agora. Tente de novo ou chame um adulto."

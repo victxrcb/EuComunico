@@ -91,7 +91,8 @@ fun seedCard(key: String): CommunicationCard =
 /** Aplicação usada nos testes: banco em memória e voz falsa. */
 class TestApp : EuComunicoApp() {
     val speech = FakeSpeechService()
-    val settings = FakeSettingsRepository()
+    /** Por padrão, como quem já passou pela apresentação do primeiro acesso. */
+    val settings = FakeSettingsRepository(AppSettings(welcomeSeen = true))
     lateinit var database: AppDatabase
         private set
 
